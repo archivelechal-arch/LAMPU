@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menghidupkan dan Mematikan Lampu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Menghidupkan dan mematikan lampu</h1>
+
+    <svg id="lampu" class="lampu" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+                <feMerge> 
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+
+        <!-- Background Ruangan -->
+        <rect x="0" y="0" width="400" height="50" fill="#D3D3D3" />
+        <rect x="0" y="50" width="400" height="300" fill="#F5F5DC" />
+        <rect x="0" y="350" width="400" height="50" fill="#8B4513" />
+
+        <!-- Lampu -->
+        <line x1="200" y1="50" x2="200" y2="120" stroke="#000" stroke-width="3" />
+        <circle id="bohlam" cx="200" cy="140" r="30" fill="#D3D3D3" stroke="#000" stroke-width="2" />
+        <circle id="cahaya" cx="200" cy="140" r="80" fill="yellow" opacity="0" filter="url(#glow)" />
+    </svg>
+
+    <button id="tombol">On</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
